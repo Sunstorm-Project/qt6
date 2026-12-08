@@ -1,0 +1,22 @@
+P SSTlsolc  POSIX compatibility library
+P SSTzlib   zlib compression library
+P SSTlpng   PNG image library
+P SSTjpeg   JPEG image library
+P SSTft2    FreeType font rendering library
+P SSTfcfg   fontconfig font matching library
+P SSTossl   OpenSSL cryptography library
+P SSTpcre2  PCRE2 regular expressions
+P SSTsqlit  SQLite database library
+P SSTexpat  Expat XML parser library
+P SSTliconv iconv character set conversion library
+P SSTxcbp   X11 XCB protocol descriptions
+P SSTxau    X11 authorization library
+P SSTxdmcp  X Display Manager Control Protocol
+P SSTxcb    X11 C Binding library
+P SSTxcbu   XCB utility library
+P SSTxcbr   XCB render utility library
+P SSTxcbi   XCB image utility library
+P SSTxcbk   XCB keyboard utility library
+P SSTxcbw   XCB window manager utility library
+P SSTxcbc   XCB cursor utility library
+P SSTxkbc   libxkbcommon keyboard handling

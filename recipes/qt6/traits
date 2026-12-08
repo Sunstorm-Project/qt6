@@ -1,0 +1,14 @@
+# Package traits — qt6
+# Qt6 framework (BUILD_SHARED_LIBS=ON, qttools ON); ships qmake/moc/
+# uic/rcc binaries plus a pile of shared libraries, headers, and mkspec
+# data.  Large codebase, event-loop-heavy, self-managed threads.
+workload_profileable=yes
+loop_heavy=yes
+threads_self_managed=yes
+alias_clean=no
+alignment_clean=no
+strict_fp=no
+mp_candidate=no
+large_locality_sensitive=yes
+vis_beneficial=no
+expected_outputs=binary,data,headers,library
