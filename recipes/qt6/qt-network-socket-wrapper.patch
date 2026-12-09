@@ -1,0 +1,27 @@
+--- a/qtbase/src/network/socket/qnet_unix_p.h
++++ b/qtbase/src/network/socket/qnet_unix_p.h
+@@ -63,15 +63,22 @@
+ {
+     Q_ASSERT((flags & ~O_NONBLOCK) == 0);
+ 
++#ifdef SOLCOMPAT_NATIVE_SOCKET
++    // Use the Solaris wrappers only when creating the POSIX socket.
++    const auto createSocket = ::solcompat_socket;
++#else
++    const auto createSocket = ::socket;
++#endif
++
+     int fd;
+ #ifdef QT_THREADSAFE_CLOEXEC
+     int newtype = type | SOCK_CLOEXEC;
+     if (flags & O_NONBLOCK)
+         newtype |= SOCK_NONBLOCK;
+-    fd = ::socket(domain, newtype, protocol);
++    fd = createSocket(domain, newtype, protocol);
+     return fd;
+ #else
+-    fd = ::socket(domain, type, protocol);
++    fd = createSocket(domain, type, protocol);
+     if (fd == -1)
+         return -1;
+ 

@@ -61,7 +61,7 @@ build_qt6() {
     fi
 
     local compatibility_patch
-    for compatibility_patch in mount-trash-nofollow.patch socket-notifier-macro.patch socket-dispatcher-macro.patch; do
+    for compatibility_patch in mount-trash-nofollow.patch qt-network-socket-wrapper.patch; do
         (
             cd "${source_directory}" || exit 1
             local patch_path="${PACKAGES_DIR}/qt6/${compatibility_patch}"
@@ -941,8 +941,8 @@ TOOLCHAINEOF
         -- \
         -DCMAKE_TOOLCHAIN_FILE="${qt_toolchain_file}" \
         -DQT_HOST_PATH="${host_install_dir}" \
-        -DCMAKE_C_FLAGS="${COMMON_CFLAGS} ${COMMON_CPPFLAGS}" \
-        -DCMAKE_CXX_FLAGS="${COMMON_CXXFLAGS} ${COMMON_CPPFLAGS} -fpermissive -Wno-error" \
+        -DCMAKE_C_FLAGS="${COMMON_CFLAGS} ${COMMON_CPPFLAGS} -DSOLCOMPAT_NATIVE_SOCKET" \
+        -DCMAKE_CXX_FLAGS="${COMMON_CXXFLAGS} ${COMMON_CPPFLAGS} -DSOLCOMPAT_NATIVE_SOCKET -fpermissive -Wno-error" \
         -DCMAKE_EXE_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS} -lpthread -lposix4 -liconv" \
         -DCMAKE_SHARED_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS} -lpthread -lposix4 -liconv" \
         -DCMAKE_MODULE_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS} -lpthread -lposix4 -liconv" \
