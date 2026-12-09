@@ -60,6 +60,14 @@ build_qt6() {
         log "  Reusing extracted source at ${source_directory}"
     fi
 
+    local mount_trash_patch="${PACKAGES_DIR}/qt6/mount-trash-nofollow.patch"
+    (
+        cd "${source_directory}" || exit 1
+        if ! patch --dry-run -R -f -p1 < "$mount_trash_patch" >/dev/null 2>&1; then
+            patch -f -p1 < "$mount_trash_patch"
+        fi
+    ) || die "qt6 mount-point trash compatibility patch failed"
+
     # ==================================================================
     # Stage 1: Host build (native Linux x86_64)
     #

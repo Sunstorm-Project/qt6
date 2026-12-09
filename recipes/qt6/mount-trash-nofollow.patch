@@ -1,0 +1,42 @@
+--- a/qtbase/src/corelib/io/qfilesystemengine_unix.cpp
++++ b/qtbase/src/corelib/io/qfilesystemengine_unix.cpp
+@@ -1535,6 +1535,7 @@
+         return {};
+     }
+ 
++#ifdef O_NOFOLLOW
+     QSystemError openMountPointTrashLocation(const QFileSystemEntry &source,
+                                              const QStorageInfo &sourceStorage)
+     {
+@@ -1611,6 +1612,7 @@
+         }
+         return isTrashDirOpen() ? QSystemError() : error;
+     }
++#endif
+ 
+     QSystemError openHomeTrashLocation(const QFileSystemEntry &source)
+     {
+@@ -1627,16 +1629,19 @@
+            QStandardPaths returns for GenericDataLocation. If that doesn't exist, then
+            we are not running on a freedesktop.org-compliant environment, and give up.
+          */
+-        if (QSystemError error = openHomeTrashLocation(source); error.ok())
+-            return QSystemError();
+-        else if (error.errorCode != EXDEV)
++        QSystemError error = openHomeTrashLocation(source);
++        if (error.ok() || error.errorCode != EXDEV)
+             return error;
+ 
+-        // didn't work, try to find the trash outside the home filesystem
++#ifdef O_NOFOLLOW
+         const QStorageInfo sourceStorage(source.filePath());
+         if (!sourceStorage.isValid())
+             return QSystemError::stdError(ENODEV);
+         return openMountPointTrashLocation(source, sourceStorage);
++#else
++        // Mount-point trash directories require atomic symlink rejection.
++        return error;
++#endif
+     }
+ };
+ } // unnamed namespace
