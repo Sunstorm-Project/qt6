@@ -1,0 +1,14 @@
+--- a/qtbase/src/corelib/kernel/qsocketnotifier.cpp
++++ b/qtbase/src/corelib/kernel/qsocketnotifier.cpp
+@@ -17,6 +17,11 @@
+ 
+ #include <QtCore/QLoggingCategory>
+ #include <QtCore/qpointer.h>
++
++// This translation unit implements QSocketNotifier::socket(), not socket(3).
++#ifdef socket
++#  undef socket
++#endif
+ 
+ QT_BEGIN_NAMESPACE
+ 
