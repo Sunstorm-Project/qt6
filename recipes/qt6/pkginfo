@@ -1,7 +1,7 @@
 PKG="SSTqt6"
 NAME="Qt 6 - Cross-platform C++ application framework"
 ARCH="sparc"
-VERSION="6.8.3,REV=1"
+VERSION="6.11.0,REV=2"
 CATEGORY="library"
 VENDOR="Sunstorm Project"
 BASEDIR="/opt/sst"

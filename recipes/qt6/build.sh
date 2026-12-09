@@ -918,6 +918,8 @@ TOOLCHAINEOF
     #                small.
     # Everything else (QML engine, WebEngine, Multimedia, OPC-UA,
     # LanguageServer, ...) is intentionally out of scope.
+    # QtGui's parallel raster fill stalled in QLatch on Solaris 7 SPARC.
+    # Use its serial raster path while keeping QtCore thread support enabled.
     "${source_directory}/configure" \
         -prefix "${PREFIX}" \
         -extprefix "${staging_destination}${PREFIX}" \
@@ -956,6 +958,7 @@ TOOLCHAINEOF
         -DCMAKE_SHARED_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS} -lpthread -lposix4 -liconv" \
         -DCMAKE_MODULE_LINKER_FLAGS="${COMMON_LDFLAGS} ${COMMON_LIBS} -lpthread -lposix4 -liconv" \
         -DFEATURE_gui=ON \
+        -DFEATURE_qtgui_threadpool=OFF \
         -DFEATURE_widgets=ON \
         -DFEATURE_network=ON \
         -DFEATURE_concurrent=ON \
