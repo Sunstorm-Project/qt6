@@ -22,6 +22,7 @@ SHA256="acf3b3db04c9e5d0820e8324b097320388954c297cee83d2bd698789234f68a4"
 #     Disabled: OpenGL, Wayland, web engines, and 20+ optional modules.
 
 build_qt6() {
+    local stage="${1:-all}"
     banner "Building: Qt 6 ${VERSION}"
     local staging_destination="${STAGING}/qt6"
     local source_directory="${WORK}/qt-everywhere-src-${VERSION}"
@@ -29,23 +30,27 @@ build_qt6() {
     local host_install_dir="${WORK}/qt6-host-install"
     local cross_build_dir="${WORK}/qt6-cross-build"
 
-    # Stage 1 cache: if qmake + moc already exist in the host install
-    # dir, skip the ~5-min host-Qt rebuild.  In CI each package runs
-    # in a fresh container so this never hits, but in the long-lived
-    # debug container on .244 (iterating Stage 2 errors) preserving
-    # Stage 1 across runs turns a 6-min cycle into a 90-second cycle.
+    # Reuse the native tools only when they match the pinned Qt version.
     local stage1_cached=0
     if [ -x "${host_install_dir}/bin/qmake" ] \
-        && [ -x "${host_install_dir}/libexec/moc" ]; then
+        && [ -x "${host_install_dir}/libexec/moc" ] \
+        && [ "$("${host_install_dir}/libexec/moc" -v 2>/dev/null)" = "moc ${VERSION}" ]; then
         stage1_cached=1
     fi
 
     if [ "${stage1_cached}" -eq 0 ]; then
         rm -rf "${host_build_dir}" "${host_install_dir}"
     fi
-    rm -rf "$staging_destination" "${cross_build_dir}"
+    if [ "$stage" = all ]; then
+        rm -rf "$staging_destination" "${cross_build_dir}"
+        ensure_deps qt6
+    elif [ "$stage" != host-tools ]; then
+        die "Unknown Qt build stage: $stage"
+    fi
 
-    ensure_deps qt6
+    if [ "$stage" = host-tools ] && [ "$stage1_cached" -eq 1 ]; then
+        return 0
+    fi
 
     download "${URL}" "${SOURCES}/qt-everywhere-src-${VERSION}.tar.xz"
     verify_sha256 "${SOURCES}/qt-everywhere-src-${VERSION}.tar.xz" "${SHA256}"
@@ -212,6 +217,10 @@ build_qt6() {
 
     log "  Stage 1 complete: host Qt at ${host_install_dir}"
     fi  # stage1_cached
+
+    if [ "$stage" = host-tools ]; then
+        return 0
+    fi
 
     # ==================================================================
     # Stage 2: Cross-compile (x86_64 → SPARC Solaris 7)
