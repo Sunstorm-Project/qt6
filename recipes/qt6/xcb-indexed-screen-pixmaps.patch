@@ -1,0 +1,14 @@
+--- a/qtbase/src/plugins/platforms/xcb/qxcbscreen.cpp
++++ b/qtbase/src/plugins/platforms/xcb/qxcbscreen.cpp
+@@ -866,6 +866,11 @@
+     QImage::Format format;
+     bool needsRgbSwap;
+     qt_xcb_imageFormatForVisual(connection(), screen()->root_depth, visualForId(screen()->root_visual), &format, &needsRgbSwap);
++    // The raster pixmap uses this format as its paint target. Keep the
++    // indexed wire format in QXcbWindow and its backing store only.
++    if (format == QImage::Format_Indexed8)
++        return QImage::Format_ARGB32_Premultiplied;
++
+     // We are ignoring needsRgbSwap here and just assumes the backing-store will handle it.
+     if (format != QImage::Format_Invalid)
+         return format;

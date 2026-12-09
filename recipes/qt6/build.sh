@@ -61,7 +61,7 @@ build_qt6() {
     fi
 
     local compatibility_patch
-    for compatibility_patch in mount-trash-nofollow.patch qt-network-socket-wrapper.patch; do
+    for compatibility_patch in mount-trash-nofollow.patch qt-network-socket-wrapper.patch xcb-indexed-screen-pixmaps.patch; do
         (
             cd "${source_directory}" || exit 1
             local patch_path="${PACKAGES_DIR}/qt6/${compatibility_patch}"
